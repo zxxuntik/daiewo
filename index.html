@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Зелений світ — Кімнатні рослини</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #2d6a4f;
+    --green-light: #52b788;
+    --green-pale: #d8f3dc;
+    --cream: #faf7f2;
+    --dark: #1a2e1d;
+    --gray: #6b7c6e;
+    --accent: #b7e4c7;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-weight: 300;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e0ddd7;
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--green); letter-spacing: 0.5px; }
+  .logo span { color: var(--green-light); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gray); font-size: 0.9rem; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--green); }
+  .nav-btn {
+    background: var(--green);
+    color: #fff;
+    border: none; cursor: pointer;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .nav-btn:hover { background: var(--green-light); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    gap: 60px;
+  }
+  .hero-text h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 1.2rem;
+  }
+  .hero-text h1 em { color: var(--green); font-style: normal; }
+  .hero-text p { font-size: 1.05rem; color: var(--gray); max-width: 420px; margin-bottom: 2rem; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--green); color: #fff;
+    padding: 14px 32px; border-radius: 30px;
+    text-decoration: none; font-size: 0.95rem; font-weight: 400;
+    letter-spacing: 0.5px; transition: all 0.25s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #1e4f38; transform: translateY(-2px); }
+  .btn-outline {
+    border: 1.5px solid var(--green); color: var(--green);
+    padding: 13px 30px; border-radius: 30px;
+    text-decoration: none; font-size: 0.95rem;
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--green-pale); }
+
+  .hero-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    position: relative;
+  }
+  .hero-card {
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    background: var(--green-pale);
+    display: flex; align-items: flex-end;
+    position: relative;
+  }
+  .hero-card:first-child { margin-top: 40px; }
+  .hero-card svg { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-55%); opacity: 0.25; }
+  .hero-card-label {
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(6px);
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: var(--dark);
+    font-weight: 500;
+  }
+  .hero-card.card-green { background: #c7ebd2; }
+  .hero-card.card-dark { background: #a3c4a8; }
+  .hero-card.card-mint { background: #b7e4c7; }
+
+  /* SECTION COMMON */
+  section { padding: 80px 5%; }
+  .section-label {
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--green-light); font-weight: 500; margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 600;
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--gray); max-width: 520px; font-size: 1rem; }
+
+  /* ABOUT */
+  .about { background: #fff; }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center;
+  }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 2rem; }
+  .stat-box {
+    background: var(--green-pale);
+    border-radius: 16px;
+    padding: 24px 20px;
+  }
+  .stat-box .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; color: var(--green);
+    font-weight: 700; line-height: 1;
+  }
+  .stat-box .lbl { font-size: 0.82rem; color: var(--gray); margin-top: 4px; }
+  .about-img-block { position: relative; }
+  .about-big-box {
+    background: var(--accent);
+    border-radius: 28px;
+    aspect-ratio: 4/5;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .about-big-box svg { opacity: 0.3; }
+  .about-badge {
+    position: absolute;
+    bottom: 24px; left: -20px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.08);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--dark);
+  }
+  .about-badge span { color: var(--green); display: block; font-size: 1.2rem; font-weight: 700; }
+
+  /* CATALOG */
+  .catalog-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 2.5rem; }
+  .catalog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .plant-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+  }
+  .plant-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .plant-img {
+    aspect-ratio: 4/3;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .plant-img svg { opacity: 0.25; }
+  .plant-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--green);
+    color: #fff;
+    font-size: 0.72rem; letter-spacing: 0.5px;
+    padding: 4px 10px; border-radius: 20px;
+    font-weight: 500;
+  }
+  .plant-img.img-2 { background: #dce8f0; }
+  .plant-img.img-3 { background: #f0e8dc; }
+  .plant-img.img-4 { background: #e8dcf0; }
+  .plant-info { padding: 18px 20px 22px; }
+  .plant-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--dark); margin-bottom: 4px; }
+  .plant-desc { font-size: 0.83rem; color: var(--gray); }
+  .plant-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; }
+  .plant-price { font-size: 1.1rem; font-weight: 500; color: var(--green); }
+  .plant-add {
+    background: var(--green-pale);
+    border: none; border-radius: 50%;
+    width: 34px; height: 34px;
+    cursor: pointer;
+    font-size: 1.3rem; color: var(--green);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+  .plant-add:hover { background: var(--green); color: #fff; }
+
+  /* TIPS */
+  .tips { background: var(--dark); color: #fff; }
+  .tips .section-title { color: #fff; }
+  .tips .section-sub { color: #8ea891; }
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 2.5rem; }
+  .tip-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 18px;
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .tip-card:hover { background: rgba(255,255,255,0.09); }
+  .tip-icon {
+    width: 44px; height: 44px;
+    background: var(--green-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .tip-card h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.5rem; color: #e8f5e9; }
+  .tip-card p { font-size: 0.85rem; color: #7a9f7e; line-height: 1.6; }
+
+  /* CONTACT */
+  .contact { background: var(--green-pale); }
+  .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contact-form { display: flex; flex-direction: column; gap: 14px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid #c8e6c9;
+    border-radius: 12px;
+    padding: 13px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--dark);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .contact-form input:focus,
+  .contact-form textarea:focus { border-color: var(--green-light); }
+  .contact-form textarea { resize: none; height: 120px; }
+  .contact-form button {
+    background: var(--green); color: #fff;
+    border: none; border-radius: 30px;
+    padding: 14px 30px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: background 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .contact-form button:hover { background: #1e4f38; }
+  .contact-info h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 1rem; }
+  .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; font-size: 0.9rem; color: var(--gray); }
+  .c-icon { font-size: 1.2rem; color: var(--green); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: #8ea891;
+    padding: 40px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 0.85rem;
+  }
+  footer .logo { color: #e8f5e9; font-size: 1.2rem; }
+  footer a { color: #8ea891; text-decoration: none; margin-left: 1.5rem; transition: color 0.2s; }
+  footer a:hover { color: var(--green-light); }
+
+  /* PLANT LEAF SVG DECORATIONS */
+  .leaf-deco {
+    width: 140px; height: 140px;
+  }
+
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; padding-top: 80px; }
+    .hero-visual { display: none; }
+    .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .catalog-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .form-row { grid-template-columns: 1fr; }
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- НАВІГАЦІЯ -->
+<nav>
+  <div class="logo">🌿 Зелений<span>Світ</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Про нас</a></li>
+    <li><a href="#catalog">Каталог</a></li>
+    <li><a href="#tips">Поради</a></li>
+    <li><a href="#contact">Контакти</a></li>
+  </ul>
+  <button class="nav-btn">Замовити</button>
+</nav>
+
+<!-- ГОЛОВНИЙ БАНЕР -->
+<section class="hero">
+  <div class="hero-text">
+    <p class="section-label">Інтернет-магазин рослин</p>
+    <h1>Оживіть <em>свій дім</em> кімнатними рослинами</h1>
+    <p>Широкий вибір кімнатних рослин з доставкою по всій Україні. Свіжі, доглянуті, з інструкцією з догляду.</p>
+    <div class="hero-btns">
+      <a href="#catalog" class="btn-primary">Переглянути каталог</a>
+      <a href="#about" class="btn-outline">Дізнатися більше</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card card-green">
+      <svg class="leaf-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="50" rx="35" ry="45" fill="#2d6a4f"/>
+        <line x1="50" y1="5" x2="50" y2="90" stroke="#1a2e1d" stroke-width="1.5"/>
+        <line x1="50" y1="30" x2="28" y2="18" stroke="#1a2e1d" stroke-width="1"/>
+        <line x1="50" y1="40" x2="72" y2="28" stroke="#1a2e1d" stroke-width="1"/>
+        <line x1="50" y1="52" x2="25" y2="44" stroke="#1a2e1d" stroke-width="1"/>
+        <line x1="50" y1="62" x2="74" y2="55" stroke="#1a2e1d" stroke-width="1"/>
+      </svg>
+      <div class="hero-card-label">Монстера делікатна</div>
+    </div>
+    <div class="hero-card card-dark">
+      <svg class="leaf-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M50 90 Q20 60 30 20 Q50 5 70 20 Q80 60 50 90Z" fill="#2d6a4f"/>
+        <line x1="50" y1="90" x2="50" y2="20" stroke="#1a2e1d" stroke-width="1.5"/>
+        <line x1="50" y1="45" x2="35" y2="35" stroke="#1a2e1d" stroke-width="0.8"/>
+        <line x1="50" y1="55" x2="65" y2="45" stroke="#1a2e1d" stroke-width="0.8"/>
+        <line x1="50" y1="65" x2="36" y2="58" stroke="#1a2e1d" stroke-width="0.8"/>
+      </svg>
+      <div class="hero-card-label">Фікус ліра</div>
+    </div>
+    <div class="hero-card card-mint">
+      <svg class="leaf-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="40" r="28" fill="#2d6a4f"/>
+        <rect x="46" y="65" width="8" height="25" rx="2" fill="#52b788"/>
+        <circle cx="50" cy="40" r="10" fill="#1a2e1d" opacity="0.2"/>
+      </svg>
+      <div class="hero-card-label">Хамедорея елегантна</div>
+    </div>
+    <div class="hero-card" style="background:#e8f0d8">
+      <svg class="leaf-deco" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <line x1="50" y1="90" x2="50" y2="30" stroke="#2d6a4f" stroke-width="2"/>
+        <ellipse cx="50" cy="28" rx="20" ry="10" fill="#2d6a4f" transform="rotate(-20 50 28)"/>
+        <ellipse cx="50" cy="48" rx="22" ry="11" fill="#52b788" transform="rotate(15 50 48)"/>
+        <ellipse cx="50" cy="66" rx="24" ry="12" fill="#2d6a4f" transform="rotate(-10 50 66)"/>
+      </svg>
+      <div class="hero-card-label">Спатіфіллум</div>
+    </div>
+  </div>
+</section>
+
+<!-- ПРО НАС -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div>
+      <p class="section-label">Про нас</p>
+      <h2 class="section-title">Ми любимо рослини<br>так само, як і ви</h2>
+      <p class="section-sub">З 2018 року ми постачаємо якісні кімнатні рослини з власних теплиць. Кожна рослина ретельно вирощена та перевірена перед відправленням до вашого дому.</p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="num">200+</div>
+          <div class="lbl">видів рослин</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">5 000</div>
+          <div class="lbl">задоволених клієнтів</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">6 р.</div>
+          <div class="lbl">на ринку</div>
+        </div>
+        <div class="stat-box">
+          <div class="num">98%</div>
+          <div class="lbl">позитивних відгуків</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-img-block">
+      <div class="about-big-box">
+        <svg width="200" height="220" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="80" y="160" width="40" height="50" rx="4" fill="#2d6a4f"/>
+          <path d="M100 160 Q60 120 70 70 Q100 30 130 70 Q140 120 100 160Z" fill="#2d6a4f"/>
+          <path d="M100 160 Q80 110 90 80" stroke="#1a2e1d" stroke-width="2" fill="none"/>
+          <path d="M100 120 Q70 100 72 80" stroke="#1a2e1d" stroke-width="1.2" fill="none"/>
+          <path d="M100 130 Q125 115 124 95" stroke="#1a2e1d" stroke-width="1.2" fill="none"/>
+          <ellipse cx="100" cy="200" rx="30" ry="10" fill="#1a2e1d" opacity="0.1"/>
+        </svg>
+      </div>
+      <div class="about-badge">
+        Гарантія <span>14 днів</span>
+        якості
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- КАТАЛОГ -->
+<section id="catalog">
+  <div class="catalog-header">
+    <div>
+      <p class="section-label">Наш асортимент</p>
+      <h2 class="section-title">Популярні рослини</h2>
+    </div>
+    <a href="#" class="btn-outline" style="white-space:nowrap">Весь каталог →</a>
+  </div>
+  <div class="catalog-grid">
+    <div class="plant-card">
+      <div class="plant-img">
+        <div class="plant-tag">Хіт продажів</div>
+        <svg width="100" height="110" viewBox="0 0 100 110" fill="none">
+          <ellipse cx="50" cy="50" rx="35" ry="45" fill="#2d6a4f"/>
+          <line x1="50" y1="5" x2="50" y2="90" stroke="#1a2e1d" stroke-width="1.5"/>
+          <line x1="50" y1="30" x2="28" y2="18" stroke="#1a2e1d" stroke-width="1"/>
+          <line x1="50" y1="42" x2="72" y2="30" stroke="#1a2e1d" stroke-width="1"/>
+          <line x1="50" y1="54" x2="25" y2="46" stroke="#1a2e1d" stroke-width="1"/>
+          <line x1="50" y1="65" x2="73" y2="58" stroke="#1a2e1d" stroke-width="1"/>
+          <rect x="42" y="88" width="16" height="22" rx="3" fill="#52b788"/>
+        </svg>
+      </div>
+      <div class="plant-info">
+        <div class="plant-name">Монстера делікатна</div>
+        <div class="plant-desc">Невибаглива, любить розсіяне світло. Ідеальна для вітальні.</div>
+        <div class="plant-footer">
+          <span class="plant-price">650 грн</span>
+          <button class="plant-add" title="Додати до кошика">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plant-card">
+      <div class="plant-img img-2">
+        <svg width="100" height="110" viewBox="0 0 100 110" fill="none">
+          <line x1="50" y1="100" x2="50" y2="20" stroke="#2d6a4f" stroke-width="3"/>
+          <path d="M50 30 Q25 15 20 5 Q40 8 50 30Z" fill="#2d6a4f"/>
+          <path d="M50 45 Q75 28 80 18 Q62 22 50 45Z" fill="#52b788"/>
+          <path d="M50 60 Q22 48 18 38 Q38 42 50 60Z" fill="#2d6a4f"/>
+          <path d="M50 74 Q76 63 80 52 Q62 57 50 74Z" fill="#52b788"/>
+          <rect x="43" y="95" width="14" height="15" rx="2" fill="#8d5524"/>
+        </svg>
+      </div>
+      <div class="plant-info">
+        <div class="plant-name">Фікус Бенджаміна</div>
+        <div class="plant-desc">Елегантне деревце з дрібним листям. Очищає повітря.</div>
+        <div class="plant-footer">
+          <span class="plant-price">480 грн</span>
+          <button class="plant-add" title="Додати до кошика">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plant-card">
+      <div class="plant-img img-3">
+        <div class="plant-tag" style="background:#b7791f">Рідкісна</div>
+        <svg width="100" height="110" viewBox="0 0 100 110" fill="none">
+          <line x1="50" y1="100" x2="50" y2="55" stroke="#2d6a4f" stroke-width="2"/>
+          <line x1="50" y1="75" x2="30" y2="60" stroke="#2d6a4f" stroke-width="1.5"/>
+          <line x1="50" y1="70" x2="70" y2="55" stroke="#2d6a4f" stroke-width="1.5"/>
+          <ellipse cx="50" cy="40" rx="25" ry="18" fill="#2d6a4f"/>
+          <ellipse cx="30" cy="56" rx="18" ry="12" fill="#52b788"/>
+          <ellipse cx="70" cy="50" rx="16" ry="11" fill="#52b788"/>
+          <rect x="43" y="95" width="14" height="15" rx="2" fill="#8d5524"/>
+        </svg>
+      </div>
+      <div class="plant-info">
+        <div class="plant-name">Стреліція Регіна</div>
+        <div class="plant-desc">Тропічна краса з яскравими квітами. Справжня прикраса.</div>
+        <div class="plant-footer">
+          <span class="plant-price">1 200 грн</span>
+          <button class="plant-add" title="Додати до кошика">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="plant-card">
+      <div class="plant-img img-4">
+        <svg width="100" height="110" viewBox="0 0 100 110" fill="none">
+          <line x1="50" y1="100" x2="50" y2="35" stroke="#2d6a4f" stroke-width="2"/>
+          <path d="M50 35 Q50 5 50 5 Q30 15 20 35 Q35 48 50 35Z" fill="#2d6a4f"/>
+          <path d="M50 35 Q50 5 50 5 Q70 15 80 35 Q65 48 50 35Z" fill="#52b788"/>
+          <path d="M50 55 Q30 42 20 55 Q30 72 50 60Z" fill="#2d6a4f"/>
+          <path d="M50 55 Q70 42 80 55 Q70 72 50 60Z" fill="#52b788"/>
+          <rect x="43" y="95" width="14" height="15" rx="2" fill="#8d5524"/>
+        </svg>
+      </div>
+      <div class="plant-info">
+        <div class="plant-name">Спатіфіллум</div>
+        <div class="plant-desc">Цвіте у напівтіні. Символізує мир і гармонію.</div>
+        <div class="plant-footer">
+          <span class="plant-price">320 грн</span>
+          <button class="plant-add" title="Додати до кошика">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОРАДИ -->
+<section class="tips" id="tips">
+  <p class="section-label" style="color:#52b788">Корисно знати</p>
+  <h2 class="section-title">Поради з догляду за рослинами</h2>
+  <p class="section-sub">Дотримуйтесь цих простих правил — і ваші рослини будуть завжди здоровими та красивими.</p>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-icon">💧</div>
+      <h3>Правильний полив</h3>
+      <p>Поливайте рослини тоді, коли верхній шар ґрунту підсихає. Краще рідко, але рясно — ніж часто і потроху.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">☀️</div>
+      <h3>Освітлення</h3>
+      <p>Більшість кімнатних рослин добре почувається у розсіяному світлі. Уникайте прямих сонячних променів.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🌡️</div>
+      <h3>Температура</h3>
+      <p>Оптимальна температура для більшості рослин — від +18 до +24 °C. Уникайте протягів і різких перепадів.</p>
+    </div>
+    <div class="tip-card">
+      <div class="tip-icon">🪴</div>
+      <h3>Пересадка</h3>
+      <p>Пересаджуйте рослини навесні, раз на 1–2 роки. Горщик має бути на 2–3 см більший за попередній.</p>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТИ -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label">Зв'яжіться з нами</p>
+      <h2 class="section-title">Маєте питання?</h2>
+      <p class="section-sub" style="margin-bottom:2rem">Ми завжди раді допомогти з вибором рослини, консультацією по догляду або оформленням замовлення.</p>
+      <div class="contact-detail">
+        <span class="c-icon">📍</span>
+        <span>м. Київ, вул. Хрещатик, 12</span>
+      </div>
+      <div class="contact-detail">
+        <span class="c-icon">📞</span>
+        <span>+38 (044) 123-45-67</span>
+      </div>
+      <div class="contact-detail">
+        <span class="c-icon">✉️</span>
+        <span>info@zelenysvit.ua</span>
+      </div>
+      <div class="contact-detail">
+        <span class="c-icon">🕐</span>
+        <span>Пн–Сб: 9:00–20:00, Нд: 10:00–17:00</span>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="handleForm(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Ваше ім'я" required>
+          <input type="tel" placeholder="Номер телефону">
+        </div>
+        <input type="email" placeholder="Email адреса" required>
+        <textarea placeholder="Ваше повідомлення або питання..."></textarea>
+        <button type="submit">Надіслати повідомлення</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ПІДВАЛ -->
+<footer>
+  <div class="logo">🌿 ЗеленийСвіт</div>
+  <div style="font-size:0.82rem">© 2025 ЗеленийСвіт. Всі права захищені.</div>
+  <div>
+    <a href="#about">Про нас</a>
+    <a href="#catalog">Каталог</a>
+    <a href="#tips">Поради</a>
+    <a href="#contact">Контакти</a>
+  </div>
+</footer>
+
+<script>
+  function handleForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Надіслано!';
+    btn.style.background = '#52b788';
+    setTimeout(() => {
+      btn.textContent = 'Надіслати повідомлення';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  document.querySelectorAll('.plant-add').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = 'var(--green)';
+      this.style.color = '#fff';
+      setTimeout(() => {
+        this.textContent = '+';
+        this.style.background = '';
+        this.style.color = '';
+      }, 1500);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.plant-card, .tip-card, .stat-box').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
